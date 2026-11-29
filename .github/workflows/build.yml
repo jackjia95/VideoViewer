@@ -15,6 +15,7 @@ jobs:
         run: |
           unzip -q VideoViewer.zip
           cd VideoViewer
+          sed -i 's/protected void on/public void on/' app/src/main/java/com/videoviewer/app/*.java
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
       - uses: actions/upload-artifact@v4
